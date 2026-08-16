@@ -126,7 +126,7 @@ func (r *ArticleRepository) List(ctx context.Context, opts ListOptions) ([]model
 	where, args := buildWhere(opts)
 
 	var total int64
-	if err := r.db.QueryRowContext(context.Background(), `SELECT COUNT(*) FROM articles WHERE `+where, args...).Scan(&total); err != nil {
+	if err := r.db.QueryRowContext(ctx, `SELECT COUNT(*) FROM articles WHERE `+where, args...).Scan(&total); err != nil {
 		return nil, 0, fmt.Errorf("count articles: %w", err)
 	}
 
@@ -134,7 +134,7 @@ func (r *ArticleRepository) List(ctx context.Context, opts ListOptions) ([]model
 		FROM articles WHERE ` + where + ` ORDER BY updated_at DESC, id DESC LIMIT ? OFFSET ?`
 	listArgs := append(append([]any{}, args...), opts.PageSize, (opts.Page-1)*opts.PageSize)
 
-	rows, err := r.db.QueryContext(context.Background(), query, listArgs...)
+	rows, err := r.db.QueryContext(ctx, query, listArgs...)
 	if err != nil {
 		return nil, 0, fmt.Errorf("list articles: %w", err)
 	}
