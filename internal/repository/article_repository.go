@@ -138,7 +138,7 @@ func (r *ArticleRepository) List(ctx context.Context, opts ListOptions) ([]model
 	if err != nil {
 		return nil, 0, fmt.Errorf("list articles: %w", err)
 	}
-	rows.Close()
+	defer rows.Close()
 
 	articles := make([]model.Article, 0)
 	for rows.Next() {
