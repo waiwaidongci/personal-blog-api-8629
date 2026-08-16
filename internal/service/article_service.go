@@ -86,7 +86,7 @@ func (s *ArticleService) Create(ctx context.Context, input CreateArticleInput) (
 func (s *ArticleService) GetByID(ctx context.Context, id int64) (*model.Article, error) {
 	article, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, repository.ErrNotFound) {
+		if IsArticleNotFound(err) {
 			return nil, ErrArticleNotFound
 		}
 		return nil, err
@@ -134,7 +134,7 @@ func (s *ArticleService) Update(ctx context.Context, id int64, input UpdateArtic
 	article.UpdatedAt = time.Now().UTC()
 
 	if err := s.repo.Update(ctx, article); err != nil {
-		if errors.Is(err, repository.ErrNotFound) {
+		if IsArticleNotFound(err) {
 			return nil, ErrArticleNotFound
 		}
 		return nil, err
@@ -152,7 +152,7 @@ func (s *ArticleService) Unpublish(ctx context.Context, id int64) (*model.Articl
 
 func (s *ArticleService) Delete(ctx context.Context, id int64) error {
 	if err := s.repo.Delete(ctx, id); err != nil {
-		if errors.Is(err, repository.ErrNotFound) {
+		if IsArticleNotFound(err) {
 			return ErrArticleNotFound
 		}
 		return err
@@ -163,7 +163,7 @@ func (s *ArticleService) Delete(ctx context.Context, id int64) error {
 func (s *ArticleService) transition(ctx context.Context, id int64, from, to model.ArticleStatus) (*model.Article, error) {
 	article, err := s.repo.GetByID(ctx, id)
 	if err != nil {
-		if errors.Is(err, repository.ErrNotFound) {
+		if IsArticleNotFound(err) {
 			return nil, ErrArticleNotFound
 		}
 		return nil, err
@@ -178,7 +178,7 @@ func (s *ArticleService) transition(ctx context.Context, id int64, from, to mode
 
 	now := time.Now().UTC()
 	if err := s.repo.UpdateStatus(ctx, id, to, now); err != nil {
-		if errors.Is(err, repository.ErrNotFound) {
+		if IsArticleNotFound(err) {
 			return nil, ErrArticleNotFound
 		}
 		return nil, err

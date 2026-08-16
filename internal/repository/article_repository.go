@@ -175,7 +175,7 @@ func scanArticle(row rowScanner) (*model.Article, error) {
 	)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
-			return nil, fmt.Errorf("scan article: %w", ErrNotFound)
+			return nil, ErrNotFound
 		}
 		return nil, fmt.Errorf("scan article: %w", err)
 	}
@@ -212,7 +212,7 @@ func requireOne(result sql.Result) error {
 		return fmt.Errorf("rows affected: %w", err)
 	}
 	if affected == 0 {
-		return fmt.Errorf("rows affected: %w", ErrNotFound)
+		return ErrNotFound
 	}
 	return nil
 }
