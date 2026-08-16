@@ -157,7 +157,7 @@ func queryInt(c *gin.Context, key string, fallback int) (int, bool) {
 
 func respondServiceError(c *gin.Context, err error) {
 	switch {
-	case errors.Is(err, service.ErrArticleNotFound):
+	case err == service.ErrArticleNotFound:
 		respondError(c, http.StatusNotFound, "article not found")
 	case errors.Is(err, service.ErrInvalidInput):
 		respondError(c, http.StatusBadRequest, err.Error())
