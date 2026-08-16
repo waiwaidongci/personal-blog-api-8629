@@ -195,8 +195,8 @@ func buildWhere(opts ListOptions) (string, []any) {
 	args := make([]any, 0, 2)
 
 	if opts.Tag != "" {
-		where += ` AND EXISTS (SELECT 1 FROM json_each(articles.tags) WHERE json_each.value = ? COLLATE NOCASE)`
-		args = append(args, opts.Tag)
+		where += ` AND EXISTS (SELECT 1 FROM json_each(articles.tags) WHERE LOWER(json_each.value) = ?)`
+		args = append(args, model.CanonicalTag(opts.Tag))
 	}
 	if opts.Keyword != "" {
 		where += ` AND title LIKE ? COLLATE NOCASE`

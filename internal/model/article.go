@@ -19,3 +19,7 @@ type Article struct {
 	CreatedAt time.Time     `json:"created_at"`
 	UpdatedAt time.Time     `json:"updated_at"`
 }
+
+func (a Article) NormalizedTags() []string {
+	return NormalizeTags(a.Tags)
+}
